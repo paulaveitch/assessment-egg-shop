@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Emanuel's Egg Shop</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,400&family=Lora:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --cream: #f5efe0;
+      --warm-white: #fdf8f0;
+      --straw: #d4a847;
+      --deep-straw: #a07830;
+      --earth: #6b4226;
+      --dark-earth: #3d2010;
+      --moss: #5a7a3a;
+      --shell: #e8d5b0;
+      --shell-dark: #c8b070;
+      --shadow: rgba(61, 32, 16, 0.15);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Lora', Georgia, serif;
+      background-color: var(--cream);
+      color: var(--dark-earth);
+      min-height: 100vh;
+      background-image:
+        radial-gradient(ellipse at 20% 10%, rgba(212,168,71,0.12) 0%, transparent 50%),
+        radial-gradient(ellipse at 80% 90%, rgba(90,122,58,0.08) 0%, transparent 50%),
+        url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c8b070' fill-opacity='0.06'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    }
+
+    header {
+      text-align: center;
+      padding: 3rem 1rem 2rem;
+      border-bottom: 2px solid var(--shell-dark);
+    }
+
+    .chicken-icon {
+      font-size: 3rem;
+      display: block;
+      margin-bottom: 0.5rem;
+      animation: bob 3s ease-in-out infinite;
+    }
+
+    @keyframes bob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-6px); }
+    }
+
+    h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 5vw, 3.2rem);
+      color: var(--earth);
+      letter-spacing: -0.02em;
+      line-height: 1.1;
+    }
+
+    h1 em {
+      font-style: italic;
+      color: var(--deep-straw);
+    }
+
+    .subtitle {
+      font-style: italic;
+      color: var(--deep-straw);
+      margin-top: 0.4rem;
+      font-size: 0.95rem;
+    }
+
+    main {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem 4rem;
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+
+    .card {
+      background: var(--warm-white);
+      border: 1.5px solid var(--shell-dark);
+      border-radius: 12px;
+      box-shadow: 0 4px 20px var(--shadow);
+      overflow: hidden;
+      transition: box-shadow 0.2s;
+    }
+
+    .card:hover { box-shadow: 0 8px 30px var(--shadow); }
+
+    .card-header {
+      background: var(--shell);
+      border-bottom: 1.5px solid var(--shell-dark);
+      padding: 1rem 1.5rem;
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .card-header .badge {
+      background: var(--earth);
+      color: var(--cream);
+      font-family: 'Playfair Display', serif;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 0.2rem 0.6rem;
+      border-radius: 4px;
+    }
+
+    .card-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      color: var(--earth);
+    }
+
+    .card-body { padding: 1.5rem; }
+
+    .flock-editor {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+    }
+
+    .flock-editor th {
+      text-align: left;
+      font-family: 'Playfair Display', serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--deep-straw);
+      padding: 0.4rem 0.75rem;
+      border-bottom: 1.5px solid var(--shell-dark);
+    }
+
+    .flock-editor td { padding: 0.5rem 0.75rem; vertical-align: middle; }
+    .flock-editor tr:not(:last-child) td { border-bottom: 1px solid var(--shell); }
+
+    .flock-editor input, .flock-editor select {
+      width: 100%;
+      background: var(--cream);
+      border: 1px solid var(--shell-dark);
+      border-radius: 6px;
+      padding: 0.35rem 0.5rem;
+      font-family: 'Lora', serif;
+      font-size: 0.88rem;
+      color: var(--dark-earth);
+      outline: none;
+      transition: border-color 0.15s;
+    }
+
+    .flock-editor input:focus, .flock-editor select:focus { border-color: var(--straw); }
+
+    .row-actions { display: flex; gap: 0.4rem; }
+
+    .btn-icon {
+      background: none;
+      border: 1px solid var(--shell-dark);
+      border-radius: 6px;
+      width: 30px; height: 30px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      display: flex; align-items: center; justify-content: center;
+      transition: background 0.15s, border-color 0.15s;
+      color: var(--earth);
+    }
+
+    .btn-icon:hover { background: var(--shell); border-color: var(--straw); }
+    .btn-icon.danger:hover { background: #ffe0e0; border-color: #c0392b; color: #c0392b; }
+
+    .btn-add {
+      background: none;
+      border: 1.5px dashed var(--shell-dark);
+      border-radius: 8px;
+      padding: 0.5rem 1rem;
+      width: 100%;
+      font-family: 'Lora', serif;
+      font-size: 0.88rem;
+      color: var(--deep-straw);
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s;
+      margin-bottom: 1.2rem;
+    }
+
+    .btn-add:hover { background: var(--shell); border-color: var(--straw); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.6rem 1.4rem;
+      border-radius: 8px;
+      font-family: 'Lora', serif;
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      border: 1.5px solid transparent;
+      transition: all 0.15s;
+    }
+
+    .btn-primary { background: var(--earth); color: var(--cream); border-color: var(--earth); }
+    .btn-primary:hover { background: var(--dark-earth); border-color: var(--dark-earth); }
+
+    .btn-secondary { background: var(--cream); color: var(--earth); border-color: var(--shell-dark); }
+    .btn-secondary:hover { background: var(--shell); }
+
+    .btn-moss { background: var(--moss); color: #fff; border-color: var(--moss); }
+    .btn-moss:hover { background: #3f5a28; }
+
+    .form-row {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      margin-bottom: 1rem;
+    }
+
+    .form-group { display: flex; flex-direction: column; gap: 0.35rem; flex: 1; min-width: 120px; }
+
+    label {
+      font-size: 0.78rem;
+      font-family: 'Playfair Display', serif;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--deep-straw);
+    }
+
+    input[type="number"] {
+      background: var(--cream);
+      border: 1.5px solid var(--shell-dark);
+      border-radius: 8px;
+      padding: 0.55rem 0.75rem;
+      font-family: 'Lora', serif;
+      font-size: 0.92rem;
+      color: var(--dark-earth);
+      outline: none;
+      transition: border-color 0.15s;
+      width: 100%;
+    }
+
+    input[type="number"]:focus { border-color: var(--straw); }
+
+    .response-panel {
+      margin-top: 1.2rem;
+      background: var(--cream);
+      border: 1.5px solid var(--shell-dark);
+      border-radius: 8px;
+      padding: 1rem 1.2rem;
+      min-height: 56px;
+      font-size: 0.88rem;
+      display: none;
+      animation: fadeIn 0.2s ease;
+    }
+
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+
+    .response-panel.visible { display: block; }
+
+    .response-panel .status {
+      font-family: 'Playfair Display', serif;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 0.4rem;
+    }
+
+    .response-panel.success .status { color: var(--moss); }
+    .response-panel.error .status { color: #c0392b; }
+
+    .response-panel pre {
+      font-family: 'Courier New', monospace;
+      font-size: 0.82rem;
+      color: var(--dark-earth);
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    .egg-count { text-align: center; padding: 1.5rem; }
+
+    .egg-number {
+      font-family: 'Playfair Display', serif;
+      font-size: 5rem;
+      color: var(--straw);
+      line-height: 1;
+      text-shadow: 2px 3px 0 var(--shell-dark);
+    }
+
+    .egg-label { font-style: italic; color: var(--deep-straw); margin-top: 0.2rem; }
+
+    footer {
+      text-align: center;
+      padding: 1.5rem;
+      font-style: italic;
+      font-size: 0.8rem;
+      color: var(--deep-straw);
+      border-top: 1px solid var(--shell-dark);
+    }
+
+    @media (max-width: 600px) { .form-row { flex-direction: column; } }
+  </style>
+</head>
+<body>
+
+<header>
+  <span class="chicken-icon">🐓</span>
+  <h1>Emanuel's <em>Egg Shop</em></h1>
+  <p class="subtitle">Fresh from the fields of the Shire</p>
+</header>
+
+<main>
+
+  <!-- EGG-1: Reset -->
+  <div class="card">
+    <div class="card-header">
+      <span class="badge">EGG-1</span>
+      <h2>Reset the Flock</h2>
+    </div>
+    <div class="card-body">
+      <table class="flock-editor" id="flockTable">
+        <thead>
+          <tr>
+            <th>Name</th>
+            <th>Age (years)</th>
+            <th>Sex</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="flockBody"></tbody>
+      </table>
+
+      <button class="btn-add" onclick="addChickenRow()">+ Add a Chicken</button>
+      <button class="btn btn-primary" onclick="resetFlock()">🔄 Reset Store</button>
+
+      <div id="resetResponse" class="response-panel"></div>
+    </div>
+  </div>
+
+  <!-- EGG-2: Stock -->
+  <div class="card">
+    <div class="card-header">
+      <span class="badge">EGG-2</span>
+      <h2>Check Stock</h2>
+    </div>
+    <div class="card-body">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="stockDay">Day (T)</label>
+          <input type="number" id="stockDay" placeholder="e.g. 28" min="0" />
+        </div>
+        <button class="btn btn-secondary" onclick="checkStock()">🥚 Check Stock</button>
+      </div>
+      <div id="stockResponse" class="response-panel"></div>
+    </div>
+  </div>
+
+  <!-- EGG-3: Order -->
+  <div class="card">
+    <div class="card-header">
+      <span class="badge">EGG-3</span>
+      <h2>Place an Order</h2>
+    </div>
+    <div class="card-body">
+      <div class="form-row">
+        <div class="form-group">
+          <label for="orderDay">Day (T)</label>
+          <input type="number" id="orderDay" placeholder="e.g. 28" min="0" />
+        </div>
+        <div class="form-group">
+          <label for="orderQty">Eggs to order</label>
+          <input type="number" id="orderQty" placeholder="e.g. 3" min="1" />
+        </div>
+        <button class="btn btn-moss" onclick="placeOrder()">🛒 Place Order</button>
+      </div>
+      <div id="orderResponse" class="response-panel"></div>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <p>Proudly tended by Emanuel · The Shire · Est. Day 0</p>
+</footer>
+
+<script>
+  const defaultFlock = [
+    { name: "bilbo-kippens", age: 1, sex: "f" },
+    { name: "kippen-the-brave", age: 6, sex: "f" },
+    { name: "kippen-the-ancient", age: 9.8, sex: "f" },
+  ];
+
+  function addChickenRow(chicken = { name: "", age: "", sex: "f" }) {
+    const tbody = document.getElementById("flockBody");
+    const tr = document.createElement("tr");
+    tr.innerHTML = `
+      <td><input type="text" value="${chicken.name}" placeholder="chicken-name" /></td>
+      <td><input type="number" value="${chicken.age}" placeholder="0-10" min="0" max="10" step="0.1" style="width:90px" /></td>
+      <td>
+        <select>
+          <option value="f" ${chicken.sex === "f" ? "selected" : ""}>Female</option>
+          <option value="m" ${chicken.sex === "m" ? "selected" : ""}>Male</option>
+        </select>
+      </td>
+      <td>
+        <div class="row-actions">
+          <button class="btn-icon danger" title="Remove" onclick="this.closest('tr').remove()">x</button>
+        </div>
+      </td>
+    `;
+    tbody.appendChild(tr);
+  }
+
+  function getFlockFromTable() {
+    const rows = document.querySelectorAll("#flockBody tr");
+    return Array.from(rows).map(row => {
+      const inputs = row.querySelectorAll("input, select");
+      return {
+        name: inputs[0].value.trim() || "unnamed",
+        age: parseFloat(inputs[1].value) || 0,
+        sex: inputs[2].value,
+      };
+    });
+  }
+
+  function showResponse(elId, ok, statusCode, body) {
+    const el = document.getElementById(elId);
+    el.className = "response-panel visible " + (ok ? "success" : "error");
+    el.innerHTML =
+      '<div class="status">' + (ok ? "✓ " : "✗ ") + " HTTP " + statusCode + "</div>" +
+      "<pre>" + JSON.stringify(body, null, 2) + "</pre>";
+  }
+
+  function clearPanel(elId) {
+    const el = document.getElementById(elId);
+    el.className = "response-panel";
+    el.innerHTML = "";
+  }
+
+  // EGG-1: Reset
+  async function resetFlock() {
+    const flock = getFlockFromTable();
+    try {
+      const res = await fetch("/reset", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(flock),
+      });
+      const el = document.getElementById("resetResponse");
+      if (res.status === 205) {
+        el.className = "response-panel visible success";
+        el.innerHTML = '<div class="status">HTTP 205 — Store reset with ' + flock.length + ' chicken' + (flock.length !== 1 ? 's' : '') + '!</div>';
+        clearPanel("stockResponse");
+        clearPanel("orderResponse");
+      } else {
+        el.className = "response-panel visible error";
+        el.innerHTML = '<div class="status">HTTP ' + res.status + '</div>';
+      }
+    } catch (e) {
+      showResponse("resetResponse", false, "ERR", { error: e.message });
+    }
+  }
+
+  // EGG-2: Stock
+  async function checkStock() {
+    const T = document.getElementById("stockDay").value;
+    if (T === "") return showResponse("stockResponse", false, 400, { error: "Please enter a day." });
+    try {
+      const res = await fetch("/stock/" + T);
+      const data = await res.json();
+      const el = document.getElementById("stockResponse");
+      el.className = "response-panel visible success";
+      el.innerHTML =
+        '<div class="egg-count">' +
+        '<div class="egg-number">' + data.eggs + '</div>' +
+        '<div class="egg-label">eggs available on day ' + T + '</div>' +
+        '</div>';
+    } catch (e) {
+      showResponse("stockResponse", false, "ERR", { error: e.message });
+    }
+  }
+
+  // EGG-3: Order
+  async function placeOrder() {
+    const T = document.getElementById("orderDay").value;
+    const qty = parseInt(document.getElementById("orderQty").value);
+    if (T === "") return showResponse("orderResponse", false, 400, { error: "Please enter a day." });
+    if (!qty || qty <= 0) return showResponse("orderResponse", false, 400, { error: "Quantity must be greater than 0." });
+    try {
+      const res = await fetch("/order/" + T, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ order: { eggs: qty } }),
+      });
+      const data = await res.json();
+      showResponse("orderResponse", res.status === 201, res.status, data);
+    } catch (e) {
+      showResponse("orderResponse", false, "ERR", { error: e.message });
+    }
+  }
+
+  // Init
+  defaultFlock.forEach(addChickenRow);
+</script>
+
+</body>
+</html>
